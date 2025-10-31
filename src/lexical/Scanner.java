@@ -41,13 +41,26 @@ public class Scanner {
         keywords.put("if", TokenType.KEYWORD);
         keywords.put("else", TokenType.KEYWORD);
     }
+    private static final Map<String, TokenType> keywords02 = new HashMap<>();
+    static {
+        keywords02.put("let", TokenType.KEYWORD02);
+        keywords02.put("const", TokenType.KEYWORD02);
+    }
+
+    private static final Map<String, TokenType> keywords03 = new HashMap<>();
+    static {
+        keywords03.put("number", TokenType.KEYWORD03);
+        keywords03.put("float", TokenType.KEYWORD03);
+    }
+
 
     // -------------------------
     // Metodo principal: lê e retorna o próximo token
     // -------------------------
     public Token nextToken() throws LexicalException {
         char currentChar;
-        String content = ""; // Acumula o lexema (texto do token)
+        String
+                content = ""; // Acumula o lexema (texto do token)
         state = 0;           // Estado inicial
 
         while (true) {
@@ -57,7 +70,11 @@ public class Scanner {
                 if (state == 1) {
                     if (keywords.containsKey(content))
                         return new Token(keywords.get(content), content); // Palavra reservada
-                    else
+                    else if (keywords02.containsKey(content)) {
+                        return new Token(keywords02.get(content), content);
+                    } else if (keywords03.containsKey(content)) {
+                        return new Token(keywords03.get(content), content);
+                    } else
                         return new Token(TokenType.IDENTIFIER, content); // Identificador comum
                 }
                 return null;  // Fim do arquivo: não há mais tokens
@@ -168,6 +185,7 @@ public class Scanner {
                             if (currentChar == '!') {
                                 throw new LexicalException("Erro léxico: caractere ilegal '" + currentChar + "'", line, column);
                             } else {
+                                //caso se ja >>
                                 return new Token(TokenType.REL_OPERATOR, String.valueOf(currentChar)); // > ou <
                             }
                         }
@@ -179,6 +197,12 @@ public class Scanner {
                         return new Token(TokenType.LEFT_PAREN, String.valueOf(currentChar));
                     } else if (currentChar == ')') {
                         return new Token(TokenType.RIGHT_PAREN, String.valueOf(currentChar));
+                    }
+                    else if (currentChar == ':') {
+                        return new Token(TokenType.DOISPONTOS, String.valueOf(currentChar));
+                    }
+                    else if (currentChar == ';') {
+                        return new Token(TokenType.PONTOVIRGULA, String.valueOf(currentChar));
                     }
                     // Ignorar espaços, tabulações e quebras de linha
                     else if (Character.isWhitespace(currentChar)) {
@@ -201,7 +225,11 @@ public class Scanner {
                     back();
                     if(keywords.containsKey(content)) {
                         return new Token(keywords.get(content), content); // Palavra reservada
-                    } else {
+                    } else if (keywords02.containsKey(content)) {
+                        return new Token(keywords02.get(content), content);
+                    } else if (keywords03.containsKey(content)) {
+                        return new Token(keywords03.get(content), content);
+                    }else {
                         return new Token(TokenType.IDENTIFIER, content); // Identificador
                     }
 
@@ -226,15 +254,20 @@ public class Scanner {
                             throw new LexicalException("Número inválido termina com ponto", line, column);
                         } else {
                             back();
-                            state = 6;           // finaliza número válido
+                            state = 7;           // finaliza número válido
                         }
                     }
                     break;
 
                 case 6:
-                    // Finaliza número
+                    // RECONHECER NUMBER
                     back();
-                    return new Token(TokenType.NUMBER, content);
+                    return new Token(TokenType.NUMINT, content);
+
+                case 7:
+                    //RECONHECE FLOAT
+                    back();
+                    return new Token(TokenType.NUMDECIMAL, content);
             }
         }
     }

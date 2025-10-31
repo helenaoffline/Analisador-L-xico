@@ -1,0 +1,81 @@
+Reconhecer como programa:
+'function'
+'main'
+ '(' ')'
+ '{' corpo '}';
+
+Reconhecer como declaração:feito
+('let' | 'const') ID ' : ' tipo ';';
+
+
+Reconhcer como declarações:
+declaracao declaracoes
+declaracao;
+
+Reconhecer  como tipo:feito
+number'
+'float';
+
+Reconhecer como operador logico:
+&&
+||
+
+Reconhecer como fator:feito
+Numero inteiro
+Numero real
+ID
+expressaoAritmetica
+
+Reconhecer como expressãoAritimetica:feito
+expressaoAritmetica '+' termo
+expressaoAritmetica '-' termo
+termo;
+
+Reconhecer como Termo: feito
+termo '*' fator
+termo '/' fator
+fator
+
+Reconhecer como expressaoRelacional:
+expressaoAritmetica operadorRelacional expressaoAritmetica
+'(' expressaoRelacional ')'
+expressaoRelacional operadorLogico termoRelacional;
+
+Reconhecer como TermoRelacional:
+expressaoAritmetica OP_REL expressaoAritmetica
+'(' expressaoRelacional ')';
+
+Reconhecer como atribuição:feito
+ ID '=' expressaoAritmetica ';
+
+Reconhecer como leitura
+'read' '(' ID ')' ';';
+
+Reconhecer como escrita:
+'console.log' '(' (ID | CADEIA) ')' ';';
+
+Reconhecer como condicional:
+'if' '(' expressaoRelacional ')' blocoInterno
+'if' '(' expressaoRelacional ')' blocoInterno 'else' blocoInterno;
+
+Reconhecer como repetição:
+while' '(' expressaoRelacional ')' blocoInterno;
+
+Reconhecer como blocoInterno:
+    '{' comandos '}';
+
+Reconhecer como comando:
+atribuicao
+leitura
+escrita
+condicional
+repeticao
+blocoInterno;
+
+Reconhecer como comandos:
+comando comandos
+comando;
+
+Reconhecer como corpo:
+declaracoes comandos;
+

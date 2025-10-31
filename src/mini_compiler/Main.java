@@ -1,32 +1,24 @@
 package mini_compiler;
 
+import exceptions.SyntacticException;
 import lexical.Scanner;
 import lexical.Token;
+import syntactic.Parser;
+import exceptions.SyntacticException;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Scanner.LexicalException {
+        Scanner sc = new Scanner("/Users/helena/Desktop/UNIPE 2025-2/analisadores/projeto_final_analisadores_lexicos/programa.mc");
         try {
-            // Usa argumento passado pelo Run Configuration, se houver
-            String filename = "/Users/helena/Downloads/projeto_final_analisadores_lexicos/programa2.mc"; // valor padrão
-            if(args.length > 0) {
-                filename = args[0];
-            }
-
-            Scanner sc = new Scanner(filename); // cria o scanner com o arquivo
-
-            Token tk;
-
-            // Loop para capturar todos os tokens do arquivo
-            do {
-                tk = sc.nextToken();
-                System.out.println(tk);
-            } while (tk != null);
-
+            Parser parser = new Parser(sc);
+            parser.E();
+            System.out.println("Compilation successful");
+        } catch (SyntacticException e) {
+            System.out.println("Syntactic error: " + e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
-
 
 }
